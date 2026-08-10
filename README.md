@@ -18,8 +18,6 @@
   <a href="#troubleshooting">Troubleshooting</a>
 </p>
 
-<br>
-
 ## Quick Install
 
 One command in Claude Code:
@@ -50,8 +48,6 @@ Claude Desktop doesn't support the plugin marketplace — you get the MCP tools 
 
 Config file locations: `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS), `%APPDATA%\Claude\claude_desktop_config.json` (Windows). Restart Claude Desktop after editing.
 
-<br>
-
 ## What It Does
 
 Fullstory records every session on your site. This plugin lets Claude *read* that data.
@@ -71,8 +67,6 @@ Fullstory records every session on your site. This plugin lets Claude *read* tha
 It doesn't just answer "how many." It answers "why" — by reading the actual sessions behind the numbers.
 
 **[See a real conversation →](EXAMPLE.md)** — 10 skills, one investigation, zero SQL.
-
-<br>
 
 ## Skills
 
@@ -144,8 +138,6 @@ Forty-four skills ship with the plugin. Claude loads the right one automatically
 | `session-context` | Reads a single session transcript in isolation — keeps main context clean |
 | `batch-session-reader` | Reads multiple sessions in parallel — 5x faster for investigation workflows |
 
-<br>
-
 ## Prerequisites
 
 1. **Fullstory account** with [MCP Beta access](https://www.fullstory.com/blog/fullstory-mcp/)
@@ -153,8 +145,6 @@ Forty-four skills ship with the plugin. Claude loads the right one automatically
 3. **Claude Code**, **Cursor**, or **VS Code Copilot**
 
 Without StoryAI enabled, the server connects but exposes zero tools. If you see "connected but no tools," that's the fix.
-
-<br>
 
 ## How It Works
 
@@ -193,8 +183,6 @@ The OAuth flow requests read-only access to your Fullstory org. No write scopes 
 
 All scopes are read-only. Fullstory MCP does not expose write scopes — segments and metrics created during a session return a link for manual saving in the Fullstory UI.
 
-<br>
-
 ## Troubleshooting
 
 | Problem | Fix |
@@ -205,22 +193,6 @@ All scopes are read-only. Fullstory MCP does not expose write scopes — segment
 | **Zero results that seem wrong** | The `general-analysis` skill auto-validates — it'll broaden filters, expand time range, and cross-check before reporting zero |
 
 Full FAQ: [developer.fullstory.com/mcp/faq](https://developer.fullstory.com/mcp/faq/)
-
-<br>
-
-## Star History
-
-If this is useful, star the repo — it helps other teams discover it.
-
-<a href="https://star-history.com/#reatlat/fullstory-claude-plugin&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=reatlat/fullstory-claude-plugin&type=Date&theme=dark">
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=reatlat/fullstory-claude-plugin&type=Date&theme=light">
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=reatlat/fullstory-claude-plugin&type=Date">
-  </picture>
-</a>
-
-<br>
 
 ## License
 
