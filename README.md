@@ -1,22 +1,13 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/reatlat/fullstory-claude-plugin/main/.github/assets/hero-dark.svg">
-    <img alt="Fullstory for Claude" src="https://raw.githubusercontent.com/reatlat/fullstory-claude-plugin/main/.github/assets/hero-light.svg" width="600">
-  </picture>
-</p>
+# Fullstory Claude Plugin
 
-<p align="center">
-  <strong>Talk to your product data.</strong><br>
-  Ask Claude anything about your users — drop-offs, rage clicks, conversion funnels — and get answers backed by real sessions.
-</p>
+**Talk to your product data.** \
+Ask Claude anything about your users — drop-offs, rage clicks, conversion funnels — and get answers backed by real sessions.
 
-<p align="center">
-  <a href="#quick-install"><strong>Install</strong></a> ·
-  <a href="#what-it-does">What it does</a> ·
-  <a href="#skills">Skills</a> ·
-  <a href="#prerequisites">Prerequisites</a> ·
-  <a href="#troubleshooting">Troubleshooting</a>
-</p>
+- [Install](#quick-install)
+- [What it does](#what-it-does)
+- [Skills](#skills)
+- [Prerequisites](#prerequisites)
+- [Troubleshooting](#troubleshooting)
 
 ## Quick Install
 
@@ -202,6 +193,4 @@ Skill content adapted from [fullstorydev/fullstory-skills](https://github.com/fu
 
 [📝 Blog post: how we built 44 skills](BLOG.md) · [📋 MCP registry submission guide](SUBMIT.md) · [💬 Example conversation](EXAMPLE.md)
 
-<p align="center">
-  <sub>Not affiliated with Fullstory. Fullstory is a trademark of Fullstory, Inc.</sub>
-</p>
+<sub>Not affiliated with Fullstory. Fullstory is a trademark of Fullstory, Inc.</sub>
