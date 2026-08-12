@@ -22,6 +22,28 @@ Also works in **Cursor** (Marketplace panel, same URL) and **VS Code Copilot** (
 
 No local server. No API keys to juggle. OAuth handles auth — you sign in once and it just works.
 
+### Hermes Agent
+
+Hermes loads skills natively and has built-in MCP support — no plugin system needed.
+
+```bash
+# Clone the repo
+git clone https://github.com/reatlat/fullstory-claude-plugin ~/fullstory-claude-plugin
+
+# Symlink skills into Hermes
+ln -s ~/fullstory-claude-plugin/skills/* ~/.hermes/skills/
+```
+
+Add the MCP server to `~/.hermes/config.yaml`:
+
+```yaml
+mcp_servers:
+  fullstory:
+    url: "https://api.fullstory.com/mcp/fullstory"
+```
+
+Restart Hermes. All 46 skills load automatically, and MCP tools appear as `mcp_fullstory_*`. OAuth flow triggers on first tool call.
+
 ### Claude Desktop (manual setup)
 
 Claude Desktop doesn't support the plugin marketplace — you get the MCP tools but not the skills/agents. Add this to `claude_desktop_config.json`:
@@ -61,7 +83,7 @@ It doesn't just answer "how many." It answers "why" — by reading the actual se
 
 ## Skills
 
-Forty-four skills ship with the plugin. Claude loads the right one automatically based on what you ask.
+Forty-six skills ship with the plugin. Claude loads the right one automatically based on what you ask.
 
 ### Analytics & Measurement
 
@@ -96,6 +118,7 @@ Forty-four skills ship with the plugin. Claude loads the right one automatically
 | `session-review` | Session URL or bug report | Open → view → diff → close. Visual replay without a video player |
 | `session-search` | "Find sessions for user 84721" | Search by user ID, device, browser, page, custom event |
 | `user-journey` | "Trace user@example.com's sessions" | Multi-session timeline, friction points, churn signals |
+| `journey-builder` | "What paths do users take?" | Build/compute/update Fullstory Journeys — discover real user paths, loops, drop-offs |
 | `jira-bug-reporter` | "File a bug for this session" | Auto-populated bug reports with session URL, errors, repro steps, severity |
 | `customer-360` | "Show me everything about this user" | Full customer snapshot: sessions, purchases, errors, engagement trajectory |
 | `form-analyzer` | "Which form field causes drop-off?" | Field-by-field abandonment, validation errors, time-to-complete, mobile forms |
@@ -120,6 +143,7 @@ Forty-four skills ship with the plugin. Claude loads the right one automatically
 | `privacy-auditor` | "Are we capturing PII?" | Audit session capture for PII leaks, verify masking and exclusion rules |
 | `webhook-health` | "Are our webhooks delivering?" | Webhook delivery monitoring, integration health, data pipeline verification |
 | `slack-reporter` | "Send this to #product-engineering" | Format findings as scannable Slack messages with evidence links and action items |
+| `report-deck` | "Turn this into a board deck" | Slide structure, speaker notes, export to PPTX/PDF — evidence-linked presentations |
 | `incident-responder` | "We have an incident — checkout is down" | Structured response: triage, blast radius, session evidence, status updates |
 
 ### Agents (isolated context workers)
@@ -128,6 +152,7 @@ Forty-four skills ship with the plugin. Claude loads the right one automatically
 |-------|-------------|
 | `session-context` | Reads a single session transcript in isolation — keeps main context clean |
 | `batch-session-reader` | Reads multiple sessions in parallel — 5x faster for investigation workflows |
+| `session-replay` | Visual session inspector — screenshots and diffs without polluting main context |
 
 ## Prerequisites
 

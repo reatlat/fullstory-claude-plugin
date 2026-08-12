@@ -38,11 +38,23 @@ Call `fullstory:build_metric` with:
 - `query` describing the funnel steps in order (e.g., "users who viewed /checkout, then reached shipping, then reached payment, then completed purchase")
 - `output_type="funnel"` — this tells the builder to create a sequential funnel, not a simple count
 
-If a funnel metric already exists for this flow, search first: `fullstory:get_metric(regex="checkout funnel")`.
+If a funnel metric already exists for this flow, search first: `fullstory:get_metric(regex="checkout funnel")`. For funnels built with `build_funnel`, use `fullstory:get_funnel(id)` — it returns name, description, rendered definition, and correct `num_steps` (needed for the `get_funnel_sessions` workflow).
 
 ### Step 3: Compute and analyze
 
-Call `fullstory:compute_metric(metric_id)`.
+Call `fullstory:compute_metric(metric_id)` — or `fullstory:compute_funnel(funnel_id)` for funnel-specific options.
+
+**Period comparison** — add `compare_to` to see prior-period deltas:
+```
+fullstory:compute_funnel(funnel_id, compare_to="previous_period")
+```
+Each step gets a `previous` object with the prior-period count and conversion rate. Use this for "did the new design help?" questions instead of building two separate funnels.
+
+**Dimension breakdown** — add `dimension` to split by a property:
+```
+fullstory:compute_funnel(funnel_id, dimension="device_type")
+```
+Each step gets a `groups` array broken down by that dimension (browser, country, device, custom var, etc.). Replaces manual segment-per-group workflows.
 
 Present results as a step-by-step breakdown:
 ```
@@ -53,6 +65,15 @@ Checkout Funnel (last 30 days)
 4. Confirmation          2,000 users  (33% of remaining — lost 4,000) ← BIGGEST DROP
 Overall conversion: 20%
 ```
+
+With `compare_to`, append deltas:
+```
+4. Confirmation          2,000 users  (33% of remaining — lost 4,000)
+   Previous period:      1,400 users  (28% of remaining)
+   Delta:               +600 users    (+5pp conversion)  ↑
+```
+
+With `dimension`, show per-group conversion at each step.
 
 Call out the step with the biggest absolute drop AND the biggest percentage drop — they're often the same, but not always.
 
