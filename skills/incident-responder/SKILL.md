@@ -27,6 +27,8 @@ An incident has a lifecycle:
 
 Fullstory MCP helps with steps 1-4 and 6. Step 5 (the actual fix) is on engineering.
 
+Use free `fullstory:discover_groups` and `fullstory:get_opportunity_stats` for live signals. Discovery accepts one scope at a time (`page_id`, `domain`, `app_name`, `segment_id`, or `funnel_id`); use a segment for device/user filters and the live schema for time ranges. Use computed metrics for exact custom windows.
+
 ## Workflow
 
 ### Step 1: Detect and declare
@@ -61,7 +63,7 @@ Key triage questions:
 ### Step 3: Investigate — find the root cause
 
 ```
-fullstory:get_opportunities(time_range="last_1_hour")
+fullstory:discover_groups()
 → any new frustration signals coinciding with the incident?
 
 fullstory:build_metric(
@@ -70,7 +72,8 @@ fullstory:build_metric(
 )
 → what specific error is occurring?
 
-fullstory:get_sessions_for_opportunity(...)
+fullstory:compute_metric(metric_id)
+fullstory:get_sessions(metric_id="<error metric id>")
 → pull sessions from affected users
 → session-context: "What happened when this user tried to checkout? What error did they see? What was the last successful action?"
 ```

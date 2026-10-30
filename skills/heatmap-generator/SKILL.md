@@ -22,6 +22,8 @@ A heatmap visualizes interaction density. Hot zones = elements users interact wi
 
 Fullstory doesn't expose cursor coordinates through the MCP, so you can't render a pixel-accurate heatmap. Instead, you generate an **element-level interaction map** — showing which DOM elements get clicked, how often, and in what pattern.
 
+Use free `fullstory:discover_groups` and `fullstory:get_opportunity_stats` for live signals. Discovery accepts one scope at a time (`page_id`, `domain`, `app_name`, `segment_id`, or `funnel_id`); use a segment for device/user filters and the live schema for time ranges. Use computed metrics for exact custom windows.
+
 ## Workflow
 
 ### Step 1: Choose the page
@@ -55,7 +57,7 @@ This returns the most-clicked elements, ranked by click count.
 
 **Rage click zones** (repeated clicks on same element):
 ```
-fullstory:get_opportunities → filter by page → look for rage click signals
+fullstory:discover_groups → filter by page → look for rage click signals
 → "Rage clicks on 'Apply Promo' button: 412 users, concentrated on /checkout"
 ```
 

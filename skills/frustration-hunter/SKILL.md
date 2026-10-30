@@ -15,13 +15,15 @@ Find what's frustrating your users, ranked by impact, grounded in real session e
 - "Show me the top rage-clicked elements across our product"
 - "Find sessions where users are dead-clicking on the settings page"
 
+Use free `fullstory:discover_groups` and `fullstory:get_opportunity_stats` for live signals. Discovery accepts one scope at a time (`page_id`, `domain`, `app_name`, `segment_id`, or `funnel_id`); use a segment for device/user filters and the live schema for time ranges. Use computed metrics for exact custom windows.
+
 ## Workflow
 
 ### Step 1: Discover opportunities
 
-Call `fullstory:get_opportunities` with a time range (default `last_7_days`). This returns ranked frustration signals — rage clicks, dead clicks, form abandonment, error spikes — each with a user count and page location.
+Call `fullstory:discover_groups` for the requested window (default last 7 days, using the live schema). This returns the top live frustration signals — rage clicks, dead clicks, form abandonment, error spikes — each with a user count and page location.
 
-If the user asks about a specific page or flow, scope the opportunities to that area. If they ask "what got worse," use week-over-week comparison (the tool handles this).
+If the user asks about a specific page or flow, scope the opportunities to that area. If they ask "what got worse," set `compare_to_previous=true`.
 
 ### Step 2: Get live stats
 
@@ -41,7 +43,9 @@ Present the top frustrations as a ranked list:
 
 ### Step 3: Pull sessions for the worst offenders
 
-Call `fullstory:get_sessions_for_opportunity` on the top 1-3 opportunities. Get 3-5 sessions each.
+For the top 1-3 signals, build a metric describing the observed frustration, compute it, and call `fullstory:get_sessions(metric_id="<id>")`. Review 3-5 returned sessions per signal.
+
+If StoryAI Premium lookup tools are available and the user wants pre-ranked stored opportunities, use `get_opportunities` (`time_range="7d"`, or `24h`, `14d`, `30d`), `get_opportunity`, and `get_sessions_for_opportunity`. `get_managed_funnels` is also Premium-only. Otherwise continue with live discovery and metric-backed sessions; do not require an upgrade.
 
 For each session, use the `session-context` agent to read the transcript with a specific task:
 - "Did the user's action succeed or fail? What happened after the frustration event?"

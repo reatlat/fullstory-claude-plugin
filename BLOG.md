@@ -14,7 +14,7 @@ FullStory records every session on your site — every click, every scroll, ever
 
 FullStory's MCP (Model Context Protocol) server changes that. It lets AI agents — Claude, Cursor, VS Code Copilot — query your FullStory data in natural language. Instead of building metrics in the FullStory UI, you type a question and get an answer.
 
-But the MCP server is a toolbox. It gives you `build_metric` and `get_opportunities` and `session_open`. Knowing *which* tool to use, *when*, and *how to interpret the results* is still a skill gap. That's where skills come in.
+But the MCP server is a toolbox. It gives you `build_metric` and `get_opportunities` and `review-open`. Knowing *which* tool to use, *when*, and *how to interpret the results* is still a skill gap. That's where skills come in.
 
 ## What Skills Are
 

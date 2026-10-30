@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.0] - 2026-10-30
+
+### Changed
+- Migrate session review and all visual inspection skills to `review-open`, `review-summary`, `review-zoom`, `review-snapshot`, and `review-close`.
+- Use the session map and targeted event windows for network and console debugging; compare snapshots instead of calling the old diff tool.
+- Use free live frustration discovery by default; keep Opportunity Lookup as an optional StoryAI Premium path.
+- Update plugin descriptions, GA access requirements, troubleshooting, and all plugin manifest versions.
+
 ## [1.1.0] - 2026-08-12
 
 ### Added

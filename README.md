@@ -1,7 +1,7 @@
 # Fullstory Claude Plugin
 
 **Talk to your product data.** \
-Ask Claude anything about your users — drop-offs, rage clicks, conversion funnels — and get answers backed by real sessions.
+Unofficial Fullstory skills for behavioral analytics, frustration discovery, and session review through the generally available Fullstory MCP server. Investigate user journeys with screenshots, console errors, and network requests.
 
 - [Install](#quick-install)
 - [What it does](#what-it-does)
@@ -75,7 +75,7 @@ Fullstory records every session on your site. This plugin lets Claude *read* tha
 | *"How many users abandoned checkout last month, by device?"* | Resolves or builds a funnel metric, attaches segment, computes, returns a table with percentages |
 | *"Show me sessions where enterprise users hit errors on settings"* | Builds enterprise segment, finds error sessions, reads each transcript in isolation, synthesizes patterns |
 | *"Is our new onboarding flow actually reducing drop-off?"* | Trend metric comparing before/after deploy date, with statistical context |
-| *"Find session #abc123 and tell me why the submit button didn't work"* | Opens session, steps through key moments, diffs before/after the click, reports what broke |
+| *"Find session #abc123 and tell me why the submit button didn't work"* | Opens session, zooms into errors and network requests, compares snapshots before/after the click, reports what broke |
 
 It doesn't just answer "how many." It answers "why" — by reading the actual sessions behind the numbers.
 
@@ -115,7 +115,7 @@ Forty-six skills ship with the plugin. Claude loads the right one automatically 
 |-------|---------|-------------|
 | `frustration-hunter` | "What's frustrating users?" | Rage clicks, dead clicks, form abandonment — ranked, with session evidence |
 | `error-forensics` | "What's breaking in production?" | JS errors, network failures, console exceptions — root cause from sessions |
-| `session-review` | Session URL or bug report | Open → view → diff → close. Visual replay without a video player |
+| `session-review` | Session URL or bug report | Summary, or open → zoom → snapshot → close. Network and console evidence with visual replay |
 | `session-search` | "Find sessions for user 84721" | Search by user ID, device, browser, page, custom event |
 | `user-journey` | "Trace user@example.com's sessions" | Multi-session timeline, friction points, churn signals |
 | `journey-builder` | "What paths do users take?" | Build/compute/update Fullstory Journeys — discover real user paths, loops, drop-offs |
@@ -152,15 +152,17 @@ Forty-six skills ship with the plugin. Claude loads the right one automatically 
 |-------|-------------|
 | `session-context` | Reads a single session transcript in isolation — keeps main context clean |
 | `batch-session-reader` | Reads multiple sessions in parallel — 5x faster for investigation workflows |
-| `session-replay` | Visual session inspector — screenshots and diffs without polluting main context |
+| `session-replay` | Visual session inspector: targeted event windows and before/after snapshots in isolation |
 
 ## Prerequisites
 
-1. **Fullstory account** with [MCP Beta access](https://www.fullstory.com/blog/fullstory-mcp/)
-2. **StoryAI features enabled** — an org admin toggles this in [Settings > Account Management > StoryAI Features](https://app.fullstory.com/ui/org/settings/genai-features)
+1. **Fullstory account** with access to the [generally available MCP server](https://developer.fullstory.com/mcp/tools-reference/)
+2. **StoryAI features and Model Context Protocol (MCP) enabled** by an org admin in [Settings > Account Management > StoryAI Features](https://app.fullstory.com/ui/org/settings/genai-features)
 3. **Claude Code**, **Cursor**, or **VS Code Copilot**
 
-Without StoryAI enabled, the server connects but exposes zero tools. If you see "connected but no tools," that's the fix.
+Fullstory MCP access is included at no extra cost. Only Opportunity Lookup tools require StoryAI Premium: `get_opportunities`, `get_opportunity`, `get_sessions_for_opportunity`, and `get_managed_funnels`. Live discovery (`discover_groups`, `get_opportunity_stats`), analytics, and session review do not require Premium.
+
+Without StoryAI and the MCP toggle enabled, the server may connect but expose no tools.
 
 ## How It Works
 
@@ -177,7 +179,19 @@ The plugin wires up three things:
 | `skills/*/SKILL.md` | Teaches Claude *how* to think about Fullstory data — mental models, workflows, edge cases |
 | `agents/*.md` | Isolated context workers for heavy lifting (session transcripts) |
 
-The MCP server exposes tools like `build_metric`, `compute_metric`, `get_sessions`, `session_open`, `session_view`, `session_diff` — you don't memorize these. You ask questions. Claude picks the tools.
+The MCP server provides the tools; this plugin supplies the workflows. Tool discovery happens through the existing server URL, so no local tool implementation or endpoint change is needed.
+
+| Tool | Use |
+|------|-----|
+| `review-summary` | Read a session transcript without opening server-side resources |
+| `review-open` | Get the session map, initial event slice, and `client_id` |
+| `review-zoom` | Read a time window with detail chosen per event kind, including console and network events |
+| `review-snapshot` | Capture a screenshot, component tree, or both at a timestamp; compare two captures for before/after evidence |
+| `review-close` | Free resources after every successful open, including on errors |
+| `discover_groups`, `get_opportunity_stats` | Discover live frustration signals and inspect their impact without Premium |
+| `build_metric`, `compute_metric`, `get_sessions` | Measure behavior and find matching session evidence |
+
+See the [tools reference](https://developer.fullstory.com/mcp/tools-reference/) for the full catalog and [Opportunity Lookup](https://developer.fullstory.com/mcp/tools-reference/#opportunity-lookup) for Premium-only tools.
 
 ### OAuth Scopes
 
@@ -186,7 +200,7 @@ The OAuth flow requests read-only access to your Fullstory org. No write scopes 
 | Scope | What it grants |
 |-------|----------------|
 | `sessions:read` | Session transcripts, replay events, session-level search |
-| `playback:read` | Session playback (open, view, step through, diff) |
+| `playback:read` | Session review (open, zoom, snapshot, close) |
 | `playback.spec:read` | Page definitions and element specs for playback |
 | `playback.page.definitions:read` | Page-level breakdowns within sessions |
 | `specs.mappings:read` | Element-to-spec mappings for session analysis |
@@ -203,8 +217,10 @@ All scopes are read-only. Fullstory MCP does not expose write scopes — segment
 
 | Problem | Fix |
 |---------|-----|
-| **"Connected but no tools"** | StoryAI features are off. Admin: enable in Settings > Account Management > StoryAI Features |
-| **OAuth fails** | Org might not be in MCP Beta. Contact Fullstory support. |
+| **"Connected but no tools"** | Admin: enable both StoryAI features and the MCP toggle in Settings > Account Management > StoryAI Features |
+| **OAuth fails** | Confirm the server URL and complete OAuth. For a protected-resource mismatch, use your regional endpoint from the [FAQ](https://developer.fullstory.com/mcp/faq/). |
+| **Opportunity Lookup unavailable** | Those tools require StoryAI Premium. Use `discover_groups`, `get_opportunity_stats`, and metric-backed `get_sessions` instead. |
+| **Old replay tools or missing review tools** | Refresh MCP tool discovery or reconnect. Follow `session-review` for the GA `review-*` workflow. |
 | **Rate limited** | 3 req/s, 20-request burst. Space out big queries or narrow time ranges. |
 | **Zero results that seem wrong** | The `general-analysis` skill auto-validates — it'll broaden filters, expand time range, and cross-check before reporting zero |
 

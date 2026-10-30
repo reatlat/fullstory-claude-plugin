@@ -25,6 +25,8 @@ A Customer 360 is a structured snapshot of one user across all dimensions availa
 - **Friction**: What frustrated them (errors, rage clicks, dead clicks)?
 - **Trajectory**: Getting better or worse over time?
 
+Use free `fullstory:discover_groups` and `fullstory:get_opportunity_stats` for live signals. Discovery accepts one scope at a time (`page_id`, `domain`, `app_name`, `segment_id`, or `funnel_id`); use a segment for device/user filters and the live schema for time ranges. Use computed metrics for exact custom windows.
+
 ## Workflow
 
 ### Step 1: Look up the customer
@@ -59,7 +61,7 @@ Use `session-context` agent to scan each sampled session for:
 ### Step 4: Check for frustration patterns
 
 ```
-fullstory:get_opportunities → filter to this specific user's sessions
+fullstory:discover_groups → filter to this specific user's sessions
 → have they been experiencing recurring frustrations?
 ```
 

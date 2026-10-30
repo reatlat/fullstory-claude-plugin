@@ -24,6 +24,8 @@ An anomaly is a data point that deviates significantly from the expected pattern
 2. **Drop**: Sudden decrease (conversion, engagement, revenue)
 3. **Break**: The pattern itself changed — e.g., a metric that was cyclical suddenly went flat, or a metric that grew steadily now oscillates
 
+Use free `fullstory:discover_groups` and `fullstory:get_opportunity_stats` for live signals. Discovery accepts one scope at a time (`page_id`, `domain`, `app_name`, `segment_id`, or `funnel_id`); use a segment for device/user filters and the live schema for time ranges. Use computed metrics for exact custom windows.
+
 ## Workflow
 
 ### Step 1: Choose what to scan
@@ -33,7 +35,7 @@ If the user has specific metrics in mind, scan those. If they say "scan everythi
 - **Page views** (traffic health)
 - **Errors** (console errors, network failures)
 - **Conversion** (key funnel completion)
-- **Frustrations** (rage clicks, dead clicks from `get_opportunities`)
+- **Frustrations** (rage clicks, dead clicks from `discover_groups`)
 
 Ask: "I'll scan page views, errors, conversion, and frustrations over the last 14 days. That OK?"
 
@@ -62,7 +64,7 @@ For each trend, look for:
 
 For each anomaly flagged:
 
-1. Check if it correlates with a known event (deploy, campaign, holiday). Check annotations with `get_opportunities` — new frustration signals often coincide with metric anomalies.
+1. Check if it correlates with a known event (deploy, campaign, holiday). Use the deploy or annotation source available to the user; `discover_groups` finds frustration signals, not annotations.
 2. Narrow the time window around the anomaly point
 3. Build a `top_n` version of the metric grouped by dimension (page, device, browser) to see if the anomaly is concentrated or widespread
 4. Pull sessions from the anomaly period using `get_sessions(metric_id)` to see what users experienced

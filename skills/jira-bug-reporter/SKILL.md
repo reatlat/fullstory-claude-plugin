@@ -20,6 +20,8 @@ You have raw data from Fullstory — session URLs, error messages, timestamps, d
 
 If the user has Jira MCP or a Jira API integration, you can create the ticket directly. Otherwise, you produce a formatted report they can copy-paste.
 
+For visual checks, follow `session-review`: open with `fullstory:review-open`, pass its `client_id` to `fullstory:review-snapshot` at the target timestamp, and always call `fullstory:review-close`, including on errors. Delegate repeated captures to `session-replay`.
+
 ## Workflow
 
 ### Step 1: Gather evidence
@@ -34,7 +36,7 @@ From `error-forensics` or `frustration-hunter`:
 From `session-review`:
 - Session URL (most important — engineer can watch the replay)
 - Timestamp of the error/frustration event
-- Screenshots from `session_view` showing the UI at failure
+- Screenshots from `review-snapshot` showing the UI at failure
 - What the user did before the error (reproduction steps)
 - What happened after (did they retry? abandon? work around it?)
 
@@ -81,7 +83,7 @@ Toast displays "Promo applied" confirmation, but the total remains unchanged. Th
 ### Evidence
 - Session: https://app.fullstory.com/ui/org/session/abc123 (timestamp: 14:23:05)
 - Error: No console error — the UI confirms success but the action fails silently
-- Screenshot: [from session_view at 14:23:05 showing the misleading toast]
+- Screenshot: [from review-snapshot at 14:23:05 showing the misleading toast]
 
 ### Root Cause (hypothesis)
 The toast is triggered by the UI optimistically, before the API confirms the promo was applied. The API returns success but the cart state isn't re-fetched.

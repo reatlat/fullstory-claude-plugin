@@ -16,11 +16,13 @@ Find what's breaking in production — JavaScript errors, network failures, cons
 - "Is the TypeError on /dashboard affecting many users or just one?"
 - "What errors started appearing after the last deploy?"
 
+Use free `fullstory:discover_groups` and `fullstory:get_opportunity_stats` for live signals. Discovery accepts one scope at a time (`page_id`, `domain`, `app_name`, `segment_id`, or `funnel_id`); use a segment for device/user filters and the live schema for time ranges. Use computed metrics for exact custom windows.
+
 ## Workflow
 
 ### Step 1: Discover error patterns
 
-Start broad. Call `fullstory:get_opportunities` to surface error-related frustration signals — these will include console errors, network failures, and renderer errors ranked by user count.
+Start broad. Call `fullstory:discover_groups` to surface error-related frustration signals — these will include console errors, network failures, and renderer errors ranked by user count.
 
 If you're investigating a specific error or page, build a metric instead:
 ```
@@ -41,7 +43,7 @@ Call `fullstory:get_opportunity_stats` or `fullstory:compute_metric` to get:
 
 ### Step 3: Find sessions
 
-Call `fullstory:get_sessions_for_opportunity` or `fullstory:get_sessions(metric_id)` to get 3-5 sessions with the error.
+Build and compute a metric for the error, then call `fullstory:get_sessions(metric_id="<id>")` and review 3-5 matching sessions. Stored `get_sessions_for_opportunity` lookup is an optional StoryAI Premium path, not a prerequisite.
 
 ### Step 4: Investigate each session
 
@@ -56,10 +58,11 @@ what action triggered it, and what was the stack trace?"
 ### Step 5: Open the worst sessions
 
 For sessions that look like the canonical case, use `session-review` to:
-- Open the session: `fullstory:session_open(session_url)`
-- Navigate to the moment of the error
-- Use `fullstory:session_view` to see the UI state at error time
-- Use `fullstory:session_diff` to compare just before/after the error — what changed (or didn't)?
+- Open the session: `fullstory:review-open(session_url="<session URL>")`
+- Use `fullstory:review-zoom` around the error, requesting detailed console errors and network requests using the live tool schema
+- Use `fullstory:review-snapshot` to see the UI state at error time
+- Take snapshots just before and after the error and compare the screenshots and component trees
+- Always call `fullstory:review-close` with the returned `client_id`, including on errors
 
 ### Step 6: Report
 

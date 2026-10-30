@@ -26,6 +26,8 @@ An experiment compares two or more variants against a control. The goal is to de
 4. **Segments**: Does it work for everyone, or only certain users?
 5. **Side effects**: Did the variant improve conversion but increase errors?
 
+Use free `fullstory:discover_groups` and `fullstory:get_opportunity_stats` for live signals. Discovery accepts one scope at a time (`page_id`, `domain`, `app_name`, `segment_id`, or `funnel_id`); use a segment for device/user filters and the live schema for time ranges. Use computed metrics for exact custom windows.
+
 ## Workflow
 
 ### Step 1: Define the experiment
@@ -98,7 +100,7 @@ Don't just measure the success metric. Check:
 - Did rage clicks/dead clicks change?
 - Did page load time or form abandonment change?
 
-Call `fullstory:get_opportunities` for both control and variant (using segments). Report: "The variant improved conversion by 19.8%, but rage clicks on the new form increased by 12%. Worth investigating before shipping."
+Call `fullstory:discover_groups` for both control and variant (using segments). Report: "The variant improved conversion by 19.8%, but rage clicks on the new form increased by 12%. Worth investigating before shipping."
 
 ### Step 7: Recommend
 

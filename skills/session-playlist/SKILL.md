@@ -23,6 +23,8 @@ A playlist is a curated set of sessions with context. Instead of sending 5 raw s
 - **Per-session notes**: What to watch for at which timestamp
 - **Order**: Narrative flow (e.g., "first bug → attempted workaround → successful flow")
 
+For visual checks, follow `session-review`: open with `fullstory:review-open`, pass its `client_id` to `fullstory:review-snapshot` at the target timestamp, and always call `fullstory:review-close`, including on errors. Delegate repeated captures to `session-replay`.
+
 ## Workflow
 
 ### Step 1: Define the playlist
@@ -41,7 +43,7 @@ Pull sessions relevant to the theme. Use relevant skills:
 - `customer-360` → sessions from a specific user
 - `user-journey` → sessions across a user's timeline
 
-For each candidate session, open it with `session_view` to find the key moment — the specific timestamp where the interesting thing happens.
+For each candidate session, use `session-review` to open it, find the key moment in the map, and capture it with `review-snapshot` — the specific timestamp where the interesting thing happens.
 
 ### Step 3: Annotate each session
 

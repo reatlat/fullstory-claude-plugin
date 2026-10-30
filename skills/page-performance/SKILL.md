@@ -16,6 +16,8 @@ Analyze page-level health — load times, errors, device breakdown, and how user
 - "Which pages have the highest abandonment rate?"
 - "Compare all product pages by error rate"
 
+Use free `fullstory:discover_groups` and `fullstory:get_opportunity_stats` for live signals. Discovery accepts one scope at a time (`page_id`, `domain`, `app_name`, `segment_id`, or `funnel_id`); use a segment for device/user filters and the live schema for time ranges. Use computed metrics for exact custom windows.
+
 ## Workflow
 
 ### Step 1: Define the scope
@@ -92,7 +94,7 @@ fullstory:build_metric(
 |----------|----------|
 | "Which page has the most errors?" | `build_metric("console errors by page", "top_n")` → compute |
 | "How does /checkout perform on mobile?" | `build_metric("errors on /checkout by device", "top_n")` |
-| "What's the slowest page?" | `get_opportunities` for page-level rage clicks / abandonment |
+| "What's the slowest page?" | `discover_groups` for page-level rage clicks / abandonment |
 | "What pages lead to /checkout?" | Scan sessions that visited /checkout, note previous page |
 | "Page X vs Page Y error rate" | Two metrics, compute both, present side by side |
 | "Has /settings gotten worse?" | Trend metric for errors on /settings, look for inflection |

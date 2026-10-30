@@ -19,6 +19,8 @@ Find what actually changed after a deploy — not what the release notes say, bu
 
 Release notes tell you what was *intended* to change. Session data tells you what *actually* changed. These often differ. A "minor CSS fix" might accidentally break form validation. A "performance improvement" might introduce a new race condition. This skill hunts for the gaps between intent and reality.
 
+Use free `fullstory:discover_groups` and `fullstory:get_opportunity_stats` for live signals. Discovery accepts one scope at a time (`page_id`, `domain`, `app_name`, `segment_id`, or `funnel_id`); use a segment for device/user filters and the live schema for time ranges. Use computed metrics for exact custom windows.
+
 ## Workflow
 
 ### Step 1: Define the comparison window
@@ -46,9 +48,9 @@ Look for:
 ### Step 3: Before/After diff — Frustrations
 
 ```
-fullstory:get_opportunities(time_range=before)
-fullstory:get_opportunities(time_range=after)
-→ compare the lists
+fullstory:discover_groups(compare_to_previous=true)
+→ identify changed frustration signals
+→ build metrics for those signals and compute for the exact before/after windows
 ```
 
 Look for:

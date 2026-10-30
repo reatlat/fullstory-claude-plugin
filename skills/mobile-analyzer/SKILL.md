@@ -26,6 +26,10 @@ Mobile users are different from desktop users:
 
 A design that works on desktop can fail catastrophically on mobile — elements overlapping, touch targets too small, keyboard covering form fields, horizontal scroll appearing.
 
+For visual checks, follow `session-review`: open with `fullstory:review-open`, pass its `client_id` to `fullstory:review-snapshot` at the target timestamp, and always call `fullstory:review-close`, including on errors. Delegate repeated captures to `session-replay`.
+
+Use free `fullstory:discover_groups` and `fullstory:get_opportunity_stats` for live signals. Discovery accepts one scope at a time (`page_id`, `domain`, `app_name`, `segment_id`, or `funnel_id`); use a segment for device/user filters and the live schema for time ranges. Use computed metrics for exact custom windows.
+
 ## Workflow
 
 ### Step 1: Quantify mobile vs desktop
@@ -48,7 +52,7 @@ fullstory:compute_metric(metric_id)
 ### Step 2: Mobile-specific frustration signals
 
 ```
-fullstory:get_opportunities → filter by device_type="mobile"
+fullstory:discover_groups → filter by device_type="mobile"
 ```
 
 Mobile-specific signals to watch for:
@@ -83,7 +87,7 @@ fullstory:get_sessions(
 
 Identify elements that users struggle to tap:
 ```
-fullstory:get_opportunities → dead clicks on mobile → what elements?
+fullstory:discover_groups → dead clicks on mobile → what elements?
 ```
 
 Common touch target issues:
@@ -135,6 +139,6 @@ Common touch target issues:
 
 - Always compare mobile to desktop — a rage click rate of 3/100 sessions might seem normal until you see it's 1/100 on desktop.
 - Mobile issues are often viewport-specific. Check multiple sizes: iPhone SE (375px), iPhone 14 (390px), Pixel (412px), iPad (768px).
-- The `session_view` tool shows the actual rendered page at a specific viewport size — use it to verify layout bugs.
+- The `review-snapshot` tool shows the actual rendered page at a specific viewport size — use it to verify layout bugs.
 - If mobile conversion is significantly lower than desktop (2x gap or more), prioritize it. Mobile revenue is growing; a 2x conversion gap is a 2x revenue leak.
 - Responsive design bugs after a deploy are one of the most common regressions. Run `deploy-radar` with mobile segment filtering after major UI deploys.

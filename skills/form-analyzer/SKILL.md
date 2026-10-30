@@ -26,6 +26,10 @@ Forms have unique failure modes:
 - **Technical failure**: Field doesn't respond, autofill breaks, input type mismatch
 - **Trust barrier**: Asking for too much info too early ("Why do you need my phone number?")
 
+For visual checks, follow `session-review`: open with `fullstory:review-open`, pass its `client_id` to `fullstory:review-snapshot` at the target timestamp, and always call `fullstory:review-close`, including on errors. Delegate repeated captures to `session-replay`.
+
+Use free `fullstory:discover_groups` and `fullstory:get_opportunity_stats` for live signals. Discovery accepts one scope at a time (`page_id`, `domain`, `app_name`, `segment_id`, or `funnel_id`); use a segment for device/user filters and the live schema for time ranges. Use computed metrics for exact custom windows.
+
 ## Workflow
 
 ### Step 1: Identify the form
@@ -59,7 +63,7 @@ For the highest-abandonment fields, investigate:
 
 **Rage clicks on the field:**
 ```
-fullstory:get_opportunities → filter to the form page → look for rage clicks on form elements
+fullstory:discover_groups → filter to the form page → look for rage clicks on form elements
 ```
 
 **Dead clicks on submit buttons:**
@@ -130,7 +134,7 @@ The special character validation is too strict. Common characters like ! and @ a
 |---------|-------------|-------|
 | High abandonment on first field | Users weren't ready to commit — the CTA promised something else | Session transcripts: what page did they come from? |
 | Abandonment on phone number field | Privacy concern ("why do you need this?") | Is the field required? Can it be optional? |
-| Rage clicks on submit | Button disabled by validation, but validation message isn't visible | session_view the form at submit time — is the error visible? |
+| Rage clicks on submit | Button disabled by validation, but validation message isn't visible | review-snapshot the form at submit time — is the error visible? |
 | Long time on one field | Confusing input format (date picker, phone format) | Check if autofill works. Add placeholder or format hint. |
 | Abandonment spikes after deploy | Validation rules changed | Compare before/after deploy with `deploy-radar` |
 

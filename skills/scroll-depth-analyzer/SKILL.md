@@ -28,6 +28,8 @@ Scroll depth is measured in percentage of the page:
 
 The "fold" (visible area without scrolling) varies by device — it's roughly 600-800px on desktop, 500-600px on mobile. Content above the fold gets nearly 100% visibility. Content at 75% scroll depth might only be seen by 30% of users.
 
+For visual checks, follow `session-review`: open with `fullstory:review-open`, pass its `client_id` to `fullstory:review-snapshot` at the target timestamp, and always call `fullstory:review-close`, including on errors. Delegate repeated captures to `session-replay`.
+
 ## Workflow
 
 ### Step 1: Choose the page
@@ -77,10 +79,10 @@ Low CTA click rate + high time on page = users read the page but the CTA didn't 
 
 ### Step 4: Session-level scroll analysis
 
-Pull sessions for the page and use `session_view` to check what users actually see:
+Pull sessions for the page and use `review-snapshot` to check what users actually see:
 ```
 fullstory:get_sessions(page="/pricing", limit=5)
-→ session_view at timestamps: 5s (what's above the fold), 30s (what they scrolled to), 60s (how far they got)
+→ review-snapshot at timestamps: 5s (what's above the fold), 30s (what they scrolled to), 60s (how far they got)
 ```
 
 Key things to check:
@@ -144,5 +146,5 @@ The "Enterprise" pricing tier is at ~70% scroll depth — only ~35% of visitors 
 - Fullstory doesn't natively track scroll depth as a percentage. Time-on-page is a proxy, not a direct measurement. Be transparent: "I'm estimating scroll depth from time on page and session screenshots."
 - The "fold" varies wildly by device. Desktop at 1440p sees 900px above the fold. iPhone SE sees 500px. Content placement needs to account for the lowest common denominator.
 - A CTA at the bottom of a long page isn't failing because of the copy — it's failing because 75% of users never see it. Don't A/B test the button color. Move it up.
-- False bottoms are a real problem — a large image or whitespace that looks like the end of the page. If users consistently stop at a specific point, check `session_view` at that scroll position to see what it looks like.
+- False bottoms are a real problem — a large image or whitespace that looks like the end of the page. If users consistently stop at a specific point, check `review-snapshot` at that scroll position to see what it looks like.
 - For blog posts, scroll depth correlates with content quality. If readers consistently stop at 30%, the intro isn't compelling. If they read to 90%, the content is good — optimize for conversion at the end.

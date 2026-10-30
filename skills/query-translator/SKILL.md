@@ -30,6 +30,8 @@ Most business questions are too vague to query directly. The skill of query tran
 | "Are we losing users?" | Churn rate, at-risk user count, declining session frequency |
 | "Is our support experience good?" | Sessions visiting help pages, search usage, rage clicks on help content |
 
+Use free `fullstory:discover_groups` and `fullstory:get_opportunity_stats` for live signals. Discovery accepts one scope at a time (`page_id`, `domain`, `app_name`, `segment_id`, or `funnel_id`); use a segment for device/user filters and the live schema for time ranges. Use computed metrics for exact custom windows.
+
 ## Workflow
 
 ### Step 1: Understand the real question
@@ -85,7 +87,7 @@ User chooses: "I want to know if they're using it and not struggling."
 Translation:
 ```
 1. Adoption: fullstory:build_metric(query="users who visited new dashboard in last 30 days", output_type="trend")
-2. Frustration: fullstory:get_opportunities → filter by /dashboard/new → rage clicks and dead clicks
+2. Frustration: fullstory:discover_groups → filter by /dashboard/new → rage clicks and dead clicks
 3. Comparison: fullstory:build_metric(query="old dashboard visits vs new dashboard visits", output_type="trend")
 ```
 

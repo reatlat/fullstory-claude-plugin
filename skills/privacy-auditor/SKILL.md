@@ -27,6 +27,8 @@ Fullstory records everything users see and do. Privacy controls prevent sensitiv
 
 This skill verifies that these controls are working correctly.
 
+For visual checks, follow `session-review`: open with `fullstory:review-open`, pass its `client_id` to `fullstory:review-snapshot` at the target timestamp, and always call `fullstory:review-close`, including on errors. Delegate repeated captures to `session-replay`.
+
 ## Workflow
 
 ### Step 1: Check current privacy configuration
@@ -46,7 +48,7 @@ Pull recent sessions and check if the rules are working:
 fullstory:get_sessions(time_range="last_24_hours", limit=5)
 ```
 
-For each session, use `session_view` to check pages that should have masked elements:
+For each session, use `review-snapshot` to check pages that should have masked elements:
 - Navigate to a page with known sensitive elements (e.g., /checkout, /settings)
 - Check that password fields, credit card inputs, and other sensitive fields are masked
 - Verify that excluded pages (e.g., /admin) don't appear in session data at all
@@ -62,11 +64,11 @@ Look for common PII exposure patterns:
 - Credit card numbers (should never appear — always masked by default)
 - SSN, driver's license, passport numbers in verification forms
 
-**To check**: Build a metric for sessions that visited pages with sensitive fields, then spot-check a few sessions with `session_view`:
+**To check**: Build a metric for sessions that visited pages with sensitive fields, then spot-check a few sessions with `review-snapshot`:
 ```
 fullstory:build_segment("users who visited /checkout or /account/settings in last 7 days")
 fullstory:get_sessions(segment_id, limit=5)
-→ session_view on the sensitive page, check for unmasked PII
+→ review-snapshot on the sensitive page, check for unmasked PII
 ```
 
 ### Step 4: Check for unintended recording

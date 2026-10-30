@@ -25,11 +25,13 @@ The digest compares two time periods â€” typically "this week" vs "last week" â€
 
 The output is a structured report, not a deep investigation. Flag what's worth digging into; the user can then invoke the specific skill (`frustration-hunter`, `error-forensics`, `funnel-doctor`) for the things that matter.
 
+Use free `fullstory:discover_groups` and `fullstory:get_opportunity_stats` for live signals. Discovery accepts one scope at a time (`page_id`, `domain`, `app_name`, `segment_id`, or `funnel_id`); use a segment for device/user filters and the live schema for time ranges. Use computed metrics for exact custom windows.
+
 ## Workflow
 
 ### Step 1: Frustrations
 
-Call `fullstory:get_opportunities(time_range="last_7_days")`. Compare to prior 7 days.
+Call `fullstory:discover_groups(compare_to_previous=true)`. Compare to prior 7 days.
 
 For each opportunity, call `fullstory:get_opportunity_stats`. Flag anything with:
 - User count increase >20% week-over-week

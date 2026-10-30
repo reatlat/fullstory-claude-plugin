@@ -8,13 +8,13 @@ Sessions answer "why", not "how many." Use them when:
 
 ## Read sessions in an isolated context
 
-Never call `fullstory:get_session_events` directly in the main conversation. Session transcripts are large and will bloat the context window. Instead, load each session in an isolated context — use a subagent, Task tool, or whatever mechanism your environment provides for spawning a child context with its own window. See `agents/session-context.md`.
+Never call `fullstory:review-summary` directly in the main conversation. Session transcripts are large and will bloat the context window. Instead, load each session in an isolated context — use a subagent, Task tool, or whatever mechanism your environment provides for spawning a child context with its own window. See `agents/session-context.md`.
 
 Pass three things to the isolated context:
 - `device_id` and `session_id` from the `fullstory:get_sessions` result
 - A task describing what you want to learn from the session
 
-The isolated context should call `fullstory:get_session_events`, answer the task, and return what it found. You synthesize across sessions in the main context.
+The isolated context should call `fullstory:review-summary`, answer the task, and return what it found. You synthesize across sessions in the main context.
 
 **More specific tasks get more useful answers.** When you have a hypothesis, tie the task to it:
 
@@ -23,6 +23,8 @@ The isolated context should call `fullstory:get_session_events`, answer the task
 | "Summarize this session" | "Did the user successfully submit the checkout form? If not, where did they stop and what did they interact with last?" |
 | "What happened?" | "The user rage-clicked something on /checkout. What element did they click, and did anything visibly change on the page after?" |
 | "Tell me about this session" | "Was there a JavaScript error in this session? If so, what was the message and what page was the user on?" |
+
+`fullstory:review-summary` returns a transcript without opening a session: it needs no `client_id` and no close. If the task needs a complete chronological event dump, `fullstory:get_session_events` remains available in this isolated context. For targeted network or console detail and visual evidence, follow `session-review` with open, zoom, snapshot, and close.
 
 ## Workflow
 

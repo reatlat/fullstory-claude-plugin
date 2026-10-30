@@ -22,6 +22,8 @@ Automated a11y tools (Axe, Lighthouse) catch ~30% of accessibility issues. Real 
 
 Fullstory captures all DOM interactions. By looking at how users interact with your site *without* a mouse, you can identify where the experience breaks.
 
+For visual checks, follow `session-review`: open with `fullstory:review-open`, pass its `client_id` to `fullstory:review-snapshot` at the target timestamp, and always call `fullstory:review-close`, including on errors. Delegate repeated captures to `session-replay`.
+
 ## Workflow
 
 ### Step 1: Identify a11y-relevant sessions
@@ -62,7 +64,7 @@ fullstory:build_metric(
 )
 ```
 
-With `session_view`, check:
+With `review-snapshot`, check:
 - Are all form fields reachable via Tab?
 - Do labels associate with inputs (clicking label focuses the input)?
 - Are error messages announced (do they have `aria-describedby` or `role="alert"`)?
@@ -81,7 +83,7 @@ If users start spending more time tabbing or rage-clicking after deploy, somethi
 
 ### Step 5: Simple checks from session screenshots
 
-Use `session_view` to visually verify at key interaction points:
+Use `review-snapshot` to visually verify at key interaction points:
 - Focus indicator visible on the active element?
 - Color contrast sufficient for the active element?
 - Text readable without zooming on mobile?

@@ -4,6 +4,8 @@ A real conversation showing how Claude uses multiple skills from this plugin to 
 
 ---
 
+This conversation uses StoryAI Premium Opportunity Lookup. Current skills default to `discover_groups` and metric-backed sessions, which do not require Premium.
+
 ## Session Transcript
 
 **User:** Something's wrong with checkout. Customers are complaining. Can you figure out what's going on?

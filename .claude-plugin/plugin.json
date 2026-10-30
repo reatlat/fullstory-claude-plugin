@@ -1,7 +1,7 @@
 {
   "name": "fullstory-reatlat",
-  "version": "1.1.0",
-  "description": "Unofficial — Fullstory behavioral analytics, session replays, and customer experience insights by reatlat.",
+  "version": "1.2.0",
+  "description": "Unofficial Fullstory skills for behavioral analytics, session review with network and console errors, and frustration discovery via the GA MCP server.",
   "author": { "name": "Alex Zappa (reatlat)" },
   "homepage": "https://github.com/reatlat/fullstory-claude-plugin",
   "license": "MIT",
